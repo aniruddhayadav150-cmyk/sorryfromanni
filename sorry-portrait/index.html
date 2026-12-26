@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥺</text></svg>">
   <title>Sorry Portrait</title>
   <style>
     :root {
@@ -241,7 +242,7 @@
 
   <script>
     const canvas = document.getElementById('canvas');
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
     const photoInput = document.getElementById('photo');
     const radiusInput = document.getElementById('radius');
     const status = document.getElementById('status');
@@ -377,7 +378,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       grayscale(width, height);
 
-      ctx.fillStyle = 'rgba(10,10,14,.60)';
+      ctx.fillStyle = 'rgba(10,10,14,.28)';
       ctx.fillRect(0, 0, width, height);
 
       ctx.textAlign = 'center';
@@ -405,7 +406,7 @@
         ctx.beginPath();
         ctx.arc(pointer.x, pointer.y, Number(radiusInput.value), 0, Math.PI * 2);
         ctx.clip();
-        ctx.drawImage(sourceImage, 0, 0, sourceImage.naturalWidth, sourceImage.naturalHeight, 0, 0, width, height);
+        coverImage(sourceImage, width, height);
 
         ctx.globalCompositeOperation = 'screen';
         ctx.strokeStyle = accent;
