@@ -1,0 +1,8 @@
+{
+  "name": "sorryfromanni",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "python3 -m http.server 5173"
+  }
+}
